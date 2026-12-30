@@ -1,0 +1,27 @@
+name: Patch relative paths
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-paths.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make paths relative for project Pages
+        run: |
+          sed -i -E 's#(href|src)="/#\1="./#g' index.html
+          sed -i -E 's#"/(icon|apple-touch-icon)#"\1#g; s#"start_url": ?"/"#"start_url": "./"#; s#"scope": ?"/"#"scope": "./"#' manifest.webmanifest || true
+          grep -oE '"/[A-Za-z0-9._/-]+"' assets/*.js sw.js 2>/dev/null | sort -u | head -100 || true
+          cat index.html
+          cat manifest.webmanifest || true
+      - name: Commit patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Use relative paths for GitHub Pages project site"
+          git push
