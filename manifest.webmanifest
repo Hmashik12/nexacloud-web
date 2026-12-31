@@ -2,8 +2,8 @@
   "name": "NexaCloud",
   "short_name": "NexaCloud",
   "description": "Your Telegram-backed cloud on the web",
-  "start_url": ".",
-  "scope": ".",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#100e22",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./"
 }
